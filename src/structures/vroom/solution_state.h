@@ -172,6 +172,8 @@ public:
   void set_insertion_ranks(const RawRoute& r);
   void set_insertion_ranks(const TWRoute& r);
 
+  template <class Route> void set_top_insertions(const Route& r);
+
   void update_route_eval(const RawRoute& raw_route);
 
   void update_route_bbox(const RawRoute& raw_route);
