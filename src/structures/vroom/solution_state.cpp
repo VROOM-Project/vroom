@@ -45,9 +45,8 @@ SolutionState::SolutionState(const Input& input)
     weak_insertion_ranks_begin(_nb_vehicles),
     weak_insertion_ranks_end(_nb_vehicles),
     top_insertions(_nb_vehicles,
-                   std::vector<
-                     ls::ThreeInsertions>(_input.jobs.size(),
-                                          ls::empty_three_insertions)),
+                   std::vector<ThreeInsertions>(_input.jobs.size(),
+                                                empty_three_insertions)),
     route_evals(_nb_vehicles),
     route_bbox(_nb_vehicles, BBox()) {
 }
@@ -656,8 +655,8 @@ void SolutionState::set_top_insertions(const Route& route) {
   for (Index j = 0; j < _input.jobs.size(); ++j) {
     top_insertions[v][j] = (_input.jobs[j].type == JOB_TYPE::SINGLE &&
                             _input.vehicle_ok_with_job(v, j))
-                             ? ls::find_top_3_insertions(_input, j, route)
-                             : ls::empty_three_insertions;
+                             ? find_top_3_insertions(_input, j, route)
+                             : empty_three_insertions;
   }
 }
 

@@ -10,10 +10,10 @@ All rights reserved (see LICENSE).
 
 */
 
-#include "algorithms/local_search/top_insertions.h"
 #include "structures/typedefs.h"
 #include "structures/vroom/bbox.h"
 #include "structures/vroom/input/input.h"
+#include "structures/vroom/top_insertions.h"
 #include "structures/vroom/tw_route.h"
 
 namespace vroom::utils {
@@ -131,7 +131,7 @@ public:
 
   // top_insertions[v][j] stores top 3 insertions options for job at
   // rank j in route for vehicle v, used in the swap_star operator.
-  std::vector<std::vector<vroom::ls::ThreeInsertions>> top_insertions;
+  std::vector<std::vector<ThreeInsertions>> top_insertions;
 
   // Store evaluation of all routes, including fixed and travel costs.
   std::vector<Eval> route_evals;
