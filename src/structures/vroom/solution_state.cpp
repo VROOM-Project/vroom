@@ -61,6 +61,7 @@ void SolutionState::setup(const RawRoute& r) {
   set_pd_matching_ranks(r);
   set_pd_gains(r);
   set_insertion_ranks(r);
+  set_top_insertions(r);
   update_route_eval(r);
   update_route_bbox(r);
 }
@@ -719,5 +720,8 @@ void SolutionState::update_route_bbox(const RawRoute& raw_route) {
 
 template void SolutionState::setup(const std::vector<RawRoute>&);
 template void SolutionState::setup(const std::vector<TWRoute>&);
+
+template void SolutionState::set_top_insertions(const RawRoute&);
+template void SolutionState::set_top_insertions(const TWRoute&);
 
 } // namespace vroom::utils
