@@ -220,6 +220,14 @@ SwapChoice compute_best_swap_star_choice(const Input& input,
 
   for (unsigned s_rank = 0; s_rank < source.route.size(); ++s_rank) {
     const auto& target_insertions = top_insertions_in_target[s_rank];
+
+    const auto& new_target_insertions =
+      sol_state.top_insertions[t_vehicle][source.route[s_rank]];
+    for (std::size_t i = 0; i < 3; ++i) {
+      assert(target_insertions[i].eval == new_target_insertions[i].eval);
+      assert(target_insertions[i].rank == new_target_insertions[i].rank);
+    }
+
     if (target_insertions[0].eval == NO_EVAL) {
       continue;
     }
@@ -236,6 +244,14 @@ SwapChoice compute_best_swap_star_choice(const Input& input,
 
     for (unsigned t_rank = 0; t_rank < target.route.size(); ++t_rank) {
       const auto& source_insertions = top_insertions_in_source[t_rank];
+
+      const auto& new_source_insertions =
+        sol_state.top_insertions[s_vehicle][target.route[t_rank]];
+      for (std::size_t i = 0; i < 3; ++i) {
+        assert(source_insertions[i].eval == new_source_insertions[i].eval);
+        assert(source_insertions[i].rank == new_source_insertions[i].rank);
+      }
+
       if (source_insertions[0].eval == NO_EVAL) {
         continue;
       }
