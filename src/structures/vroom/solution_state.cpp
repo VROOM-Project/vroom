@@ -44,6 +44,9 @@ SolutionState::SolutionState(const Input& input)
     insertion_ranks_end(_nb_vehicles),
     weak_insertion_ranks_begin(_nb_vehicles),
     weak_insertion_ranks_end(_nb_vehicles),
+    top_insertions(_nb_vehicles,
+                   std::vector<ThreeInsertions>(_input.jobs.size(),
+                                                empty_three_insertions)),
     route_evals(_nb_vehicles),
     route_bbox(_nb_vehicles, BBox()) {
 }
@@ -57,6 +60,7 @@ void SolutionState::setup(const RawRoute& r) {
   set_pd_matching_ranks(r);
   set_pd_gains(r);
   set_insertion_ranks(r);
+  set_top_insertions(r);
   update_route_eval(r);
   update_route_bbox(r);
 }
@@ -644,6 +648,18 @@ void SolutionState::set_insertion_ranks(const TWRoute& tw_r) {
   }
 }
 
+template <class Route>
+void SolutionState::set_top_insertions(const Route& route) {
+  const auto v = route.v_rank;
+
+  for (Index j = 0; j < _input.jobs.size(); ++j) {
+    top_insertions[v][j] = (_input.jobs[j].type == JOB_TYPE::SINGLE &&
+                            _input.vehicle_ok_with_job(v, j))
+                             ? find_top_3_insertions(_input, j, route)
+                             : empty_three_insertions;
+  }
+}
+
 void SolutionState::update_cheapest_job_rank_in_routes(
   const std::vector<Index>& route_1,
   const std::vector<Index>& route_2,
@@ -703,5 +719,8 @@ void SolutionState::update_route_bbox(const RawRoute& raw_route) {
 
 template void SolutionState::setup(const std::vector<RawRoute>&);
 template void SolutionState::setup(const std::vector<TWRoute>&);
+
+template void SolutionState::set_top_insertions(const RawRoute&);
+template void SolutionState::set_top_insertions(const TWRoute&);
 
 } // namespace vroom::utils

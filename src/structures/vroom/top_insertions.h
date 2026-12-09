@@ -12,7 +12,7 @@ All rights reserved (see LICENSE).
 
 #include "structures/vroom/input/input.h"
 
-namespace vroom::ls {
+namespace vroom::utils {
 
 struct InsertionOption {
   Eval eval;
@@ -30,6 +30,6 @@ ThreeInsertions find_top_3_insertions(const Input& input,
                                       Index j,
                                       const Route& r);
 
-} // namespace vroom::ls
+} // namespace vroom::utils
 
 #endif

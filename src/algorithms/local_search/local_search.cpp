@@ -328,6 +328,7 @@ LocalSearch<Route,
     _sol_state.set_edge_gains(_sol[v]);
     _sol_state.set_pd_matching_ranks(_sol[v]);
     _sol_state.set_pd_gains(_sol[v]);
+    _sol_state.set_top_insertions(_sol[v]);
   }
 
   return modified_vehicles;
@@ -1868,6 +1869,7 @@ void LocalSearch<Route,
         _sol_state.set_edge_gains(_sol[v_rank]);
         _sol_state.set_pd_matching_ranks(_sol[v_rank]);
         _sol_state.set_pd_gains(_sol[v_rank]);
+        _sol_state.set_top_insertions(_sol[v_rank]);
 
         assert(_sol[v_rank].size() <= _input.vehicles[v_rank].max_tasks);
         assert(_input.vehicles[v_rank].ok_for_range_bounds(
@@ -2059,6 +2061,7 @@ void LocalSearch<Route,
         _sol_state.update_priorities(_sol[v]);
         _sol_state.set_insertion_ranks(_sol[v]);
         _sol_state.set_edge_gains(_sol[v]);
+        _sol_state.set_top_insertions(_sol[v]);
       }
 
       // Refill jobs.

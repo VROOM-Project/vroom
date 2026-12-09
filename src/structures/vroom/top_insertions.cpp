@@ -7,10 +7,10 @@ All rights reserved (see LICENSE).
 
 */
 
-#include "algorithms/local_search/top_insertions.h"
+#include "structures/vroom/top_insertions.h"
 #include "utils/helpers.h"
 
-namespace vroom::ls {
+namespace vroom::utils {
 
 void update_insertions(ThreeInsertions& insertions, InsertionOption&& option) {
   if (option.eval < insertions[2].eval) {
@@ -38,8 +38,8 @@ ThreeInsertions find_top_3_insertions(const Input& input,
   auto best_insertions = empty_three_insertions;
 
   for (Index rank = 0; rank <= r.route.size(); ++rank) {
-    InsertionOption current_insert =
-      {utils::addition_eval(input, j, v, r.route, rank), rank};
+    InsertionOption current_insert = {addition_eval(input, j, v, r.route, rank),
+                                      rank};
 
     update_insertions(best_insertions, std::move(current_insert));
   }
@@ -55,4 +55,4 @@ template ThreeInsertions find_top_3_insertions(const Input& input,
                                                Index j,
                                                const TWRoute& r);
 
-} // namespace vroom::ls
+} // namespace vroom::utils
