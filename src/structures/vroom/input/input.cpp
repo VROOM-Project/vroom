@@ -20,12 +20,12 @@ All rights reserved (see LICENSE).
 #include "problems/cvrp/cvrp.h"
 #include "problems/vrptw/vrptw.h"
 #if USE_LIBOSRM
-#include "routing/libosrm_wrapper.h"
+#include "routing/osrm/libosrm/libosrm_wrapper.h"
 #endif
-#include "routing/ors_wrapper.h"
-#include "routing/osrm_get_wrapper.h"
-#include "routing/osrm_post_wrapper.h"
-#include "routing/valhalla_wrapper.h"
+#include "routing/ors/ors_wrapper.h"
+#include "routing/osrm/osrm_get_wrapper.h"
+#include "routing/osrm/osrm_post_wrapper.h"
+#include "routing/valhalla/valhalla_wrapper.h"
 #include "structures/vroom/input/input.h"
 #include "utils/helpers.h"
 
