@@ -7,24 +7,33 @@ All rights reserved (see LICENSE).
 
 */
 
-#include "routing/osrm_get_wrapper.h"
+#include <format>
+
+#include "routing/http/http_utils.h"
+#include "routing/osrm/osrm_get_wrapper.h"
+#include "routing/osrm/osrm_json_handler.h"
 
 namespace vroom::routing {
 
 OsrmGetWrapper::OsrmGetWrapper(const std::string& profile, const Server& server)
-  : OsrmRoutedWrapper(profile, server) {
+  : HttpWrapper(profile,
+                server,
+                "table",
+                "route",
+                std::make_unique<OsrmJsonHandler>()) {
 }
 
 std::string OsrmGetWrapper::build_query(const std::vector<Location>& locations,
-                                        const std::string& service) const {
+                                        Service service) const {
 
-  return this->build_get_query(std::string{service + "/v1/" + profile + '/'},
-                               this->build_query_body(locations, service));
+  return build_get_query(service_name(service) + "/v1/" + profile + '/',
+                         this->build_query_body(locations, service),
+                         _server);
 }
 
 std::string
 OsrmGetWrapper::build_query_body(const std::vector<Location>& locations,
-                                 const std::string& service) const {
+                                 Service service) const {
   std::string query_body;
   std::string radiuses = "radiuses=";
   radiuses.reserve(radiuses.size() +
@@ -39,10 +48,10 @@ OsrmGetWrapper::build_query_body(const std::vector<Location>& locations,
   query_body.pop_back();
   radiuses.pop_back();
 
-  if (service == _route_service) {
+  if (service == Service::ROUTE) {
     query_body += "?" + _routing_args;
   } else {
-    assert(service == _matrix_service);
+    assert(service == Service::MATRIX);
     query_body += "?annotations=duration,distance";
   }
   query_body += "&" + radiuses;

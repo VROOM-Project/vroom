@@ -10,21 +10,21 @@ All rights reserved (see LICENSE).
 
 */
 
-#include "routing/osrm_routed_wrapper.h"
+#include "routing/http/http_wrapper.h"
 
 namespace vroom::routing {
 
-class OsrmGetWrapper : public OsrmRoutedWrapper {
+class OsrmGetWrapper : public HttpWrapper {
 private:
   const std::string _routing_args{
     "alternatives=false&steps=false&overview="
     "full&continue_straight=false"};
 
   std::string build_query(const std::vector<Location>& locations,
-                          const std::string& service) const override;
+                          Service service) const override;
 
   std::string build_query_body(const std::vector<Location>& locations,
-                               const std::string& service) const;
+                               Service service) const;
 
 public:
   OsrmGetWrapper(const std::string& profile, const Server& server);
