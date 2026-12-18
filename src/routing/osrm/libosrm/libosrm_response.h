@@ -19,6 +19,12 @@ namespace vroom::routing {
 
 // Data is validated by LibosrmHandler before construction, so
 // responses only read it.
+//
+// The result is held by std::unique_ptr so that the references to its
+// content, taken by the handler during validation, stay valid: nothing
+// guarantees they would survive moving the object itself. Moving it
+// and binding the references in the constructor would also work, but
+// would repeat the key lookups already done by the handler.
 
 // Matrices of numbers, null meaning no route found.
 class LibosrmMatrixResponse : public MatrixResponse {
