@@ -10,24 +10,19 @@ All rights reserved (see LICENSE).
 
 */
 
-#include "routing/http_wrapper.h"
+#include "../include/rapidjson/include/rapidjson/document.h"
+
+#include "routing/http/http_wrapper.h"
 
 namespace vroom::routing {
 
 class OrsWrapper : public HttpWrapper {
 private:
   std::string build_query(const std::vector<Location>& locations,
-                          const std::string& service) const override;
-
-  void check_response(const rapidjson::Document& json_result,
-                      const std::vector<Location>& locs,
-                      const std::string& service) const override;
-
-  const rapidjson::Value&
-  get_legs(const rapidjson::Value& result) const override;
+                          Service service) const override;
 
   rapidjson::Document build_request_body(const std::vector<Location>& locations,
-                                         const std::string& service) const;
+                                         Service service) const;
 
 public:
   OrsWrapper(const std::string& profile, const Server& server);

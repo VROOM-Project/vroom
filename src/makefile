@@ -16,6 +16,8 @@ SRC = $(wildcard *.cpp)\
 			$(wildcard ./algorithms/*.cpp)\
 			$(wildcard ./algorithms/*/*.cpp)\
 			$(wildcard ./routing/*.cpp)\
+			$(wildcard ./routing/*/*.cpp)\
+			$(wildcard ./routing/*/*/*.cpp)\
 			$(wildcard ./problems/*.cpp)\
 			$(wildcard ./problems/*/*.cpp)\
 			$(wildcard ./problems/*/*/*.cpp)\
@@ -28,7 +30,7 @@ SRC = $(wildcard *.cpp)\
 
 # Remove routing if we don't require it
 ifeq ($(USE_ROUTING),false)
-	SRC := $(filter-out $(wildcard ./routing/*.cpp), $(SRC))
+	SRC := $(filter-out $(wildcard ./routing/*.cpp) $(wildcard ./routing/*/*.cpp) $(wildcard ./routing/*/*/*.cpp), $(SRC))
 else
 	LDLIBS += -lssl -lcrypto
 
@@ -38,7 +40,7 @@ else
 		LIBOSRMFLAGS = $(shell pkg-config --cflags libosrm)
 		CXXFLAGS += $(filter-out -std=c++17, $(LIBOSRMFLAGS)) -D USE_LIBOSRM=true
 	else
-		SRC := $(filter-out ./routing/libosrm_wrapper.cpp, $(SRC))
+		SRC := $(filter-out $(wildcard ./routing/osrm/libosrm/*.cpp), $(SRC))
 	endif
 endif
 

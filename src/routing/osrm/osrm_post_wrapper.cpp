@@ -7,27 +7,34 @@ All rights reserved (see LICENSE).
 
 */
 
-#include "routing/osrm_post_wrapper.h"
+#include "routing/osrm/osrm_post_wrapper.h"
+#include "routing/http/http_utils.h"
+#include "routing/osrm/osrm_json_handler.h"
 #include "utils/output_json.h"
 
 namespace vroom::routing {
 
 OsrmPostWrapper::OsrmPostWrapper(const std::string& profile,
                                  const Server& server)
-  : OsrmRoutedWrapper(profile, server) {
+  : HttpWrapper(profile,
+                server,
+                "table",
+                "route",
+                std::make_unique<OsrmJsonHandler>()) {
 }
 
 std::string OsrmPostWrapper::build_query(const std::vector<Location>& locations,
-                                         const std::string& service) const {
+                                         Service service) const {
   return build_post_query(
-    service + "/v1/" + profile,
+    service_name(service) + "/v1/" + profile,
     io::json_to_string(build_request_rapidjson_body(locations, service),
-                       COORDINATES_PRECISION));
+                       COORDINATES_PRECISION),
+    _server);
 }
 
 rapidjson::Document OsrmPostWrapper::build_request_rapidjson_body(
   const std::vector<Location>& locations,
-  const std::string& service) const {
+  Service service) const {
   rapidjson::Document body;
   body.SetObject();
   auto& allocator = body.GetAllocator();
@@ -42,13 +49,13 @@ rapidjson::Document OsrmPostWrapper::build_request_rapidjson_body(
   }
   body.AddMember("coordinates", coordinates, allocator);
   body.AddMember("radiuses", radiuses, allocator);
-  if (service == _route_service) {
+  if (service == Service::ROUTE) {
     body.AddMember("alternatives", false, allocator);
     body.AddMember("steps", false, allocator);
     body.AddMember("overview", "full", allocator);
     body.AddMember("continue_straight", false, allocator);
   } else {
-    assert(service == _matrix_service);
+    assert(service == Service::MATRIX);
     rapidjson::Value annotations(rapidjson::kArrayType);
     annotations.PushBack("duration", allocator);
     annotations.PushBack("distance", allocator);
