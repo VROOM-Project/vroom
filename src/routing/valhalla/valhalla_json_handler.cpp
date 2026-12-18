@@ -83,8 +83,8 @@ std::unique_ptr<RouteResponse> ValhallaJsonHandler::make_route_response(
   }
 
   for (const auto& leg : legs.GetArray()) {
-    const rapidjson::Value& summary = get_member(leg, "summary");
-    if (!get_member(summary, "time").IsNumber() ||
+    if (const rapidjson::Value& summary = get_member(leg, "summary");
+        !get_member(summary, "time").IsNumber() ||
         !get_member(summary, "length").IsNumber()) {
       throw RoutingException("Invalid leg value.");
     }

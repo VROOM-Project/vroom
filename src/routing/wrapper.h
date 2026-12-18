@@ -101,8 +101,7 @@ public:
     std::vector<unsigned> nb_unfound_to_loc(m_size, 0);
     for (size_t i = 0; i < m_size; ++i) {
       for (size_t j = 0; j < m_size; ++j) {
-        std::optional<std::pair<UserDuration, UserDistance>> duration_distance =
-          m_r->get_entry(i, j);
+        const auto duration_distance = m_r->get_entry(i, j);
         if (!duration_distance) {
           ++nb_unfound_from_loc[i];
           ++nb_unfound_to_loc[j];
