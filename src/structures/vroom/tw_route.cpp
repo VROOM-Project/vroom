@@ -546,11 +546,11 @@ OrderChoice TWRoute::order_choice(const Input& input,
     job_then_break_end = earliest_job_end + b.service;
   }
 
-  if (job_then_break_end + travel_after_break > next.latest) {
-    // Starting the break is possible but then next step is not.
-    oc.add_break_first = true;
-    return oc;
-  }
+  // Starting the break right after the job may be possible while next
+  // step is not. This is not enough to discard putting job first, as
+  // next step could still happen before the break.
+  const bool job_then_break_is_late =
+    job_then_break_end + travel_after_break > next.latest;
 
   if (check_max_load && j.type == JOB_TYPE::SINGLE &&
       !(j.pickup <= bwd_smallest_breaks_load_margin[v.break_rank(b.id)])) {
@@ -599,6 +599,12 @@ OrderChoice TWRoute::order_choice(const Input& input,
   if (break_then_job_end + next.travel > next.latest) {
     // Arrival at the job is valid but next step is not.
     oc.add_job_first = true;
+    return oc;
+  }
+
+  if (job_then_break_is_late) {
+    // Break can go first without compromising next step.
+    oc.add_break_first = true;
     return oc;
   }
 

@@ -24,6 +24,7 @@
 - Out-of-bounds read in `PriorityReplace` (#1348)
 - Travel counted twice after a waiting break with forced service in plan mode (#1326)
 - Incorrect assert in situation breaking the triangle inequality (#1341)
+- Break not scheduled after a constrained delivery - shipment dropped as unassigned (#1345)
 
 #### Internals
 
